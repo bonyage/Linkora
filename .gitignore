@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+miniprogram_npm/
+.idea/
+.vscode/
+EOF && git add . && git status --short

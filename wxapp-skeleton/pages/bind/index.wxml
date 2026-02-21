@@ -1,0 +1,24 @@
+<view class="safe-wrap">
+  <view class="page-title">绑定企微接收端</view>
+  <view class="page-sub">绑定后，转发消息会回流到你的待归档收件箱</view>
+
+  <view class="grid">
+    <view class="card">
+      <view class="row">
+        <view class="card-title">绑定状态</view>
+        <view class="badge">{{bound ? '已绑定' : '未绑定'}}</view>
+      </view>
+      <view class="hintline">一次性绑定码：<text style="font-weight:700">{{code}}</text></view>
+      <view class="btn-row">
+        <view class="btn" bindtap="refresh">刷新状态</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">操作步骤</view>
+      <view class="hintline">1. 在微信添加企业微信好友“xx”</view>
+      <view class="hintline">2. 发送上方绑定码</view>
+      <view class="hintline">3. 收到“绑定成功”后即可转发归档</view>
+    </view>
+  </view>
+</view>

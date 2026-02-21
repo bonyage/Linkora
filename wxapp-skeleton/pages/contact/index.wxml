@@ -1,0 +1,64 @@
+<view class="safe-wrap" wx:if="{{contact}}">
+  <view class="page-title">{{contact.name}}</view>
+  <view class="page-sub">{{contact.note}} · 最近联系：{{contact.lastContactAtLabel}}</view>
+
+  <view class="grid">
+    <view class="card">
+      <view class="row">
+        <view class="card-title">标签画像</view>
+        <view class="badge level-badge {{levelClass}}">{{contact.level}}</view>
+      </view>
+      <view class="stamp-wall">
+        <view class="stamp" wx:for="{{contact.tags}}" wx:key="index">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">快捷操作</view>
+      <view class="module-list">
+        <view class="module-item" bindtap="goChat">
+          <view>
+            <view class="module-title">去微信联系</view>
+            <view class="module-desc">复制关键词并在微信搜索粘贴</view>
+          </view>
+          <view class="badge">复制</view>
+        </view>
+
+        <view class="module-item" bindtap="editBirthday">
+          <view>
+            <view class="module-title">生日</view>
+            <view class="module-desc">{{contact.birthday ? ('公历 ' + contact.birthday) : '未填写'}}</view>
+          </view>
+          <view class="badge">编辑</view>
+        </view>
+
+        <view class="module-item" bindtap="goReminders">
+          <view>
+            <view class="module-title">提醒</view>
+            <view class="module-desc">跟进 / 回礼 / 生日</view>
+          </view>
+          <view class="badge">查看</view>
+        </view>
+
+        <view class="module-item" bindtap="markGift">
+          <view>
+            <view class="module-title">礼物往来</view>
+            <view class="module-desc">记录送出/收到并支持回礼提醒</view>
+          </view>
+          <view class="badge">新增</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">互动时间轴</view>
+      <view class="list">
+        <view class="list-item" wx:for="{{contact.timeline}}" wx:key="id">
+          <view class="list-title">{{item.at}} · {{item.method}}</view>
+          <view class="list-sub">{{item.text}}</view>
+        </view>
+        <view class="hintline" wx:if="{{!contact.timeline.length}}">暂无互动记录</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,25 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/birthdays/index",
+    "pages/stale/index",
+    "pages/inbox/index",
+    "pages/archive/index",
+    "pages/contacts/index",
+    "pages/contact/index",
+    "pages/settings/index",
+    "pages/tags/index",
+    "pages/bind/index",
+    "pages/privacy/index",
+    "pages/reminders/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#f7f1e6",
+    "navigationBarTitleText": "人脉助手",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f1e6"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

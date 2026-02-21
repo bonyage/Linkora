@@ -1,0 +1,20 @@
+<view class="safe-wrap">
+  <view class="page-title">久未联系</view>
+  <view class="page-sub">按最近联系天数倒序</view>
+
+  <view class="grid">
+    <view class="card">
+      <view class="list">
+        <view class="list-item" wx:for="{{rows}}" wx:key="id" data-id="{{item.id}}" bindtap="openContact">
+          <view class="row">
+            <view>
+              <view class="list-title">{{item.name}}</view>
+              <view class="badge level-badge {{item.levelClass}}">{{item.level}}</view>
+            </view>
+            <view class="days-highlight">{{item.days}}<text class="days-unit">天</text></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

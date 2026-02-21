@@ -1,0 +1,47 @@
+<view class="safe-wrap">
+  <view class="grid">
+    <view class="card">
+      <view class="card-title">今日截止</view>
+      <view class="list">
+        <view class="list-item" wx:for="{{todayReminders}}" wx:key="id" data-cid="{{item.whoId}}" bindtap="openReminder">
+          <view class="row">
+            <view>
+              <view class="list-title">{{item.who}} · {{item.title}}</view>
+              <view class="list-sub">仅展示今日截止事项</view>
+            </view>
+            <view class="badge">{{item.due}}</view>
+          </view>
+        </view>
+        <view class="hintline" wx:if="{{!todayReminders.length}}">今天没有到期事项</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">首页看板</view>
+      <view class="module-list">
+        <view class="module-item" wx:for="{{modules}}" wx:key="key" data-route="{{item.route}}" bindtap="goModule">
+          <view>
+            <view class="module-title">{{item.title}}</view>
+            <view class="module-desc">{{item.desc}}</view>
+          </view>
+          <view class="module-count">{{item.count}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">语音速记</view>
+      <view class="card-meta">按住说话，自动转写并结构化到联系人时间轴</view>
+      <view class="btn-row">
+        <view class="btn btn-primary" bindtap="holdVoice">按住开始</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-nav">
+    <view class="nav-item active" data-tab="home" bindtap="goTab">首页</view>
+    <view class="nav-item" data-tab="inbox" bindtap="goTab">收件箱</view>
+    <view class="nav-item" data-tab="contacts" bindtap="goTab">联系人</view>
+    <view class="nav-item" data-tab="settings" bindtap="goTab">设置</view>
+  </view>
+</view>

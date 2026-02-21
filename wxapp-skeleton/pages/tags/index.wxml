@@ -1,0 +1,27 @@
+<view class="safe-wrap">
+  <view class="page-title">标签体系</view>
+  <view class="page-sub">默认分类可直接编辑，也支持新增分类</view>
+
+  <view class="grid">
+    <view class="card">
+      <view class="row">
+        <view class="card-title">分类与枚举值</view>
+        <view class="badge" bindtap="addCategory">新增分类</view>
+      </view>
+      <view class="list">
+        <view class="list-item" wx:for="{{categories}}" wx:key="id">
+          <view class="row">
+            <view>
+              <view class="list-title">{{item.name}}</view>
+              <view class="list-sub">{{item.multi ? '多选' : '单选'}}</view>
+            </view>
+            <view class="badge" data-name="{{item.name}}" bindtap="addOption">新增值</view>
+          </view>
+          <view class="stamp-wall">
+            <view class="stamp" wx:for="{{item.options}}" wx:key="index">{{item}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

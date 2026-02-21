@@ -1,0 +1,56 @@
+<view class="safe-wrap">
+  <view class="page-title">设置与安全</view>
+  <view class="page-sub">绑定、标签体系、数据治理</view>
+
+  <view class="grid">
+    <view class="card">
+      <view class="card-title">账户与入口</view>
+      <view class="module-list">
+        <view class="module-item" bindtap="goBind">
+          <view>
+            <view class="module-title">绑定企微助手</view>
+            <view class="module-desc">用于接收转发并回流待归档会话</view>
+          </view>
+          <view class="badge">进入</view>
+        </view>
+
+        <view class="module-item" bindtap="goTags">
+          <view>
+            <view class="module-title">标签设置</view>
+            <view class="module-desc">分类/枚举值管理</view>
+          </view>
+          <view class="badge">进入</view>
+        </view>
+
+        <view class="module-item" bindtap="goPrivacy">
+          <view>
+            <view class="module-title">隐私与数据</view>
+            <view class="module-desc">导出、清空、来源说明</view>
+          </view>
+          <view class="badge">进入</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="row">
+        <view>
+          <view class="card-title">微信标签同步（电脑端）</view>
+          <view class="card-meta">实验能力，需 Mac 助手执行桌面端操作</view>
+        </view>
+        <view class="badge">实验</view>
+      </view>
+      <view class="field">
+        <switch checked="{{syncEnabled}}" color="#16362f" bindchange="onToggleSync" />
+      </view>
+      <view class="hintline">开启后建议低频小批量使用，避免触发微信风控。</view>
+    </view>
+  </view>
+
+  <view class="bottom-nav">
+    <view class="nav-item" data-tab="home" bindtap="goTab">首页</view>
+    <view class="nav-item" data-tab="inbox" bindtap="goTab">收件箱</view>
+    <view class="nav-item" data-tab="contacts" bindtap="goTab">联系人</view>
+    <view class="nav-item active" data-tab="settings" bindtap="goTab">设置</view>
+  </view>
+</view>

@@ -1,0 +1,35 @@
+<view class="safe-wrap">
+  <view class="page-title">归档收件箱</view>
+  <view class="page-sub">逐条转发到企微助手后，会在这里生成待确认会话</view>
+
+  <view class="grid">
+    <view class="card">
+      <view class="card-title">推荐操作链路</view>
+      <view class="hintline">微信聊天多选 → 转发 → 企微好友“xx” → 选择“逐条转发” → 回到收件箱确认</view>
+      <view class="hintline">可在企微助手里追加：@联系人 #关系=同事 #认识场合=峰会活动</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">待归档会话</view>
+      <view class="list">
+        <view class="list-item" wx:for="{{sessions}}" wx:key="id" data-id="{{item.id}}" bindtap="openArchive">
+          <view class="row">
+            <view>
+              <view class="list-title">{{item.n}} 条转发</view>
+              <view class="list-sub">{{item.time}} · {{item.from}}</view>
+            </view>
+            <view class="badge">去确认</view>
+          </view>
+          <view class="list-sub">{{item.preview}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-nav">
+    <view class="nav-item" data-tab="home" bindtap="goTab">首页</view>
+    <view class="nav-item active" data-tab="inbox" bindtap="goTab">收件箱</view>
+    <view class="nav-item" data-tab="contacts" bindtap="goTab">联系人</view>
+    <view class="nav-item" data-tab="settings" bindtap="goTab">设置</view>
+  </view>
+</view>

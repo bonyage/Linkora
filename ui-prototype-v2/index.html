@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>人脉助手</title>
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body>
+    <div class="scene">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">
+          <span class="brand__dot"></span>
+          <span class="brand__dot"></span>
+          <span class="brand__dot"></span>
+        </div>
+        <div class="brand__text">
+          <div class="brand__title">人脉助手</div>
+          <div class="brand__sub">归档 · 提醒 · 跟进</div>
+        </div>
+      </div>
+
+      <main class="phone" role="application" aria-label="人脉助手">
+        <div class="statusbar" aria-hidden="true">
+          <div class="statusbar__time">9:41</div>
+          <div class="statusbar__icons">
+            <span class="sb-ic">▮▮▮</span>
+            <span class="sb-ic">◠◡</span>
+            <span class="sb-ic">▰</span>
+          </div>
+        </div>
+
+        <header class="topbar">
+          <button class="iconbtn" data-action="back" aria-label="返回">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="topbar__titles">
+            <div class="topbar__title" id="pageTitle">首页</div>
+            <div class="topbar__sub" id="pageSub">今日板</div>
+          </div>
+
+          <button class="iconbtn" data-action="menu" aria-label="帮助">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M5 7h14M5 12h14M5 17h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </header>
+
+        <section class="content" id="content" tabindex="-1"></section>
+
+        <nav class="tabbar" id="tabbar" aria-label="主导航">
+          <a class="tab" href="#home" data-tab="home" aria-label="首页">
+            <span class="tab__ic" aria-hidden="true">⌂</span>
+            <span class="tab__tx">首页</span>
+          </a>
+          <a class="tab" href="#inbox" data-tab="inbox" aria-label="收件箱">
+            <span class="tab__ic" aria-hidden="true">✉</span>
+            <span class="tab__tx">收件箱</span>
+          </a>
+          <a class="tab" href="#contacts" data-tab="contacts" aria-label="联系人">
+            <span class="tab__ic" aria-hidden="true">⧉</span>
+            <span class="tab__tx">联系人</span>
+          </a>
+          <a class="tab" href="#settings" data-tab="settings" aria-label="设置">
+            <span class="tab__ic" aria-hidden="true">⚙</span>
+            <span class="tab__tx">设置</span>
+          </a>
+          <span class="tabbar__ink" aria-hidden="true"></span>
+        </nav>
+      </main>
+    </div>
+
+    <div id="modalRoot" class="modalroot" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

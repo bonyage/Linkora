@@ -1,0 +1,42 @@
+<view class="safe-wrap">
+  <view class="page-title">联系人档案</view>
+  <view class="page-sub">标签 + 互动时间轴 + 提醒</view>
+
+  <view class="grid">
+    <view class="card">
+      <view class="row">
+        <view class="card-title">搜索</view>
+        <view class="badge" bindtap="goTags">标签设置</view>
+      </view>
+      <view class="field">
+        <input class="input" value="{{q}}" placeholder="姓名 / 备注 / 标签" bindinput="onSearch" />
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">联系人列表</view>
+      <view class="list">
+        <view class="list-item" wx:for="{{contacts}}" wx:key="id" data-id="{{item.id}}" bindtap="openContact">
+          <view class="row">
+            <view>
+              <view class="list-title">{{item.name}}</view>
+              <view class="list-sub">{{item.note}}</view>
+            </view>
+            <view class="badge level-badge {{item.levelClass}}">{{item.level}}</view>
+          </view>
+          <view class="stamp-wall">
+            <view class="stamp" wx:for="{{item.tags}}" wx:key="index">{{item}}</view>
+          </view>
+          <view class="list-sub">最近联系：{{item.lastContactAtLabel}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-nav">
+    <view class="nav-item" data-tab="home" bindtap="goTab">首页</view>
+    <view class="nav-item" data-tab="inbox" bindtap="goTab">收件箱</view>
+    <view class="nav-item active" data-tab="contacts" bindtap="goTab">联系人</view>
+    <view class="nav-item" data-tab="settings" bindtap="goTab">设置</view>
+  </view>
+</view>

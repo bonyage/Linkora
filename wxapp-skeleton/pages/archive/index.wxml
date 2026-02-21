@@ -1,0 +1,160 @@
+<view class="safe-wrap">
+  <view class="page-title">确认归档</view>
+  <view class="page-sub">逐条转发会话 -> AI 结构化 -> 你确认后入库</view>
+
+  <view class="grid">
+    <view class="card">
+      <view class="row">
+        <view>
+          <view class="card-title">待归档 · {{session.n}} 条转发</view>
+          <view class="card-meta">{{session.time}} · {{session.from}}</view>
+        </view>
+        <view class="badge">session</view>
+      </view>
+
+      <view class="field">
+        <view class="label">联系人</view>
+        <picker mode="selector" range="{{contactNames}}" value="{{contactIndex}}" bindchange="onContactChange">
+          <view class="picker-field">{{contactNames[contactIndex] || '请选择联系人'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">发生时间与方式</view>
+
+      <view class="field">
+        <view class="label">发生日期</view>
+        <picker mode="date" value="{{occurredDate}}" bindchange="onDateChange">
+          <view class="picker-field">{{occurredDate}}</view>
+        </picker>
+      </view>
+
+      <view class="field">
+        <view class="label">发生时间</view>
+        <picker mode="time" value="{{occurredTime}}" bindchange="onTimeChange">
+          <view class="picker-field">{{occurredTime}}</view>
+        </picker>
+      </view>
+
+      <view class="field">
+        <view class="label">沟通方式</view>
+        <view class="seg">
+          <view class="pill {{method === item.id ? 'active' : ''}}" wx:for="{{methodOptions}}" wx:key="id" data-id="{{item.id}}" bindtap="pickMethod">{{item.label}}</view>
+        </view>
+      </view>
+
+      <view class="field">
+        <view class="label">地点（可选）</view>
+        <input class="input" value="{{location}}" placeholder="例如：国贸 / 线上会议" bindinput="onLocationInput" />
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">沟通内容</view>
+
+      <view class="field">
+        <view class="label">摘要</view>
+        <textarea class="textarea" value="{{summary}}" bindinput="onSummaryInput"></textarea>
+      </view>
+
+      <view class="field">
+        <view class="label">关键事件（时间地点明确）</view>
+        <view class="list">
+          <view class="hintline" wx:for="{{events}}" wx:key="index">{{item.at}} · {{item.location}} · {{item.title}}</view>
+          <view class="hintline" wx:if="{{!events.length}}">暂无事件</view>
+        </view>
+      </view>
+
+      <view class="field">
+        <view class="label">待办（日期 + 事项）</view>
+        <view class="list">
+          <view class="hintline" wx:for="{{commitments}}" wx:key="index">
+            <text>{{item.owner === 'me' ? '我' : item.owner === 'them' ? '对方' : '双方'}}</text>
+            <text> {{item.dueAt || '未设置日期'}} · {{item.item}}</text>
+          </view>
+          <view class="hintline" wx:if="{{!commitments.length}}">暂无待办</view>
+        </view>
+      </view>
+
+      <view class="btn-row">
+        <view class="btn" bindtap="openTodoSheet">+ 待办</view>
+        <view class="btn" bindtap="voiceSupplement">从语音补充</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="row">
+        <view>
+          <view class="card-title">标签</view>
+          <view class="card-meta">蓝边是建议项，点击即可选择</view>
+        </view>
+        <view class="badge">可编辑</view>
+      </view>
+
+      <view class="stamp-wall">
+        <view class="stamp {{item.suggested ? 'suggested' : ''}} {{item.selected ? 'selected' : ''}}" wx:for="{{tags}}" wx:key="key" data-key="{{item.key}}" bindtap="toggleTag">{{item.label}}</view>
+      </view>
+
+      <view class="field">
+        <view class="label">新增标签</view>
+        <picker mode="selector" range="{{newTagCategoryNames}}" value="{{newTagCategoryIndex}}" bindchange="onTagCategoryChange">
+          <view class="picker-field">{{newTagCategoryNames[newTagCategoryIndex] || '选择分类'}}</view>
+        </picker>
+      </view>
+
+      <view class="field">
+        <input class="input" value="{{newTagValue}}" placeholder="输入标签值，例如：网球" bindinput="onTagValueInput" />
+      </view>
+
+      <view class="btn-row">
+        <view class="btn" bindtap="addCustomTag">新增并选中</view>
+      </view>
+    </view>
+
+    <view class="btn-row">
+      <view class="btn btn-primary" bindtap="confirmArchive">确认入库</view>
+      <view class="btn" bindtap="backInbox">稍后</view>
+    </view>
+  </view>
+
+  <view wx:if="{{showTodoSheet}}" class="sheet-mask" bindtap="closeTodoSheet">
+    <view class="sheet" catchtap="stopTap">
+      <view class="sheet-title">待办编辑</view>
+      <view class="hintline">已识别 {{commitments.length}} 条。你可以修改后保存。</view>
+      <view class="hintline">填写截止日期后，会在确认入库时自动生成提醒。</view>
+
+      <view class="list">
+        <view class="list-item" wx:for="{{todoRows}}" wx:key="index">
+          <view class="field">
+            <view class="label">事项</view>
+            <input class="input" data-idx="{{index}}" value="{{item.item}}" placeholder="例如：发报价单" bindinput="onTodoItemInput" />
+          </view>
+
+          <view class="field">
+            <view class="label">截止（可选）</view>
+            <picker mode="date" data-idx="{{index}}" value="{{item.dueAt}}" bindchange="onTodoDateChange">
+              <view class="picker-field">{{item.dueAt || '选择日期'}}</view>
+            </picker>
+          </view>
+
+          <view class="field">
+            <view class="label">归属</view>
+            <picker mode="selector" range="{{ownerOptions}}" value="{{item.ownerIndex}}" data-idx="{{index}}" bindchange="onTodoOwnerChange">
+              <view class="picker-field">{{ownerOptions[item.ownerIndex]}}</view>
+            </picker>
+          </view>
+
+          <view class="btn-row">
+            <view class="btn" data-idx="{{index}}" bindtap="removeTodoRow">删除</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="btn-row">
+        <view class="btn" bindtap="addTodoRow">新增一条</view>
+        <view class="btn btn-primary" bindtap="saveTodos">完成</view>
+      </view>
+    </view>
+  </view>
+</view>

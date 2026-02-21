@@ -1,0 +1,22 @@
+<view class="safe-wrap">
+  <view class="page-title">提醒列表</view>
+  <view class="page-sub">生日、待跟进、待回礼都汇总在这里</view>
+
+  <view class="grid">
+    <view class="card">
+      <view class="card-title">未完成提醒</view>
+      <view class="list">
+        <view class="list-item" wx:for="{{reminders}}" wx:key="id" data-cid="{{item.whoId}}" bindtap="openContact">
+          <view class="row">
+            <view>
+              <view class="list-title">{{item.who}} · {{item.title}}</view>
+              <view class="list-sub">{{item.type}}</view>
+            </view>
+            <view class="badge">{{item.due}}</view>
+          </view>
+        </view>
+        <view class="hintline" wx:if="{{!reminders.length}}">暂无提醒</view>
+      </view>
+    </view>
+  </view>
+</view>
